@@ -26,7 +26,7 @@ $ npm install -g @dishantlangayan/sc-plugin-broker
 $ sc COMMAND
 running command...
 $ sc (--version)
-@dishantlangayan/sc-plugin-broker/0.12.0 darwin-arm64 node-v26.12.1
+@dishantlangayan/sc-plugin-broker/0.12.0 linux-x64 node-v26.13.1
 $ sc --help [COMMAND]
 USAGE
   $ sc COMMAND
