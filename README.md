@@ -26,7 +26,7 @@ $ npm install -g @dishantlangayan/sc-plugin-broker
 $ sc COMMAND
 running command...
 $ sc (--version)
-@dishantlangayan/sc-plugin-broker/0.11.2 linux-x64 node-v24.21.0
+@dishantlangayan/sc-plugin-broker/0.11.2 linux-x64 node-v26.13.1
 $ sc --help [COMMAND]
 USAGE
   $ sc COMMAND
@@ -1192,17 +1192,19 @@ USAGE
     [--guaranteed-endpoint-permission-override-enabled] [--password <value>] [--subscription-manager-enabled]
 
 FLAGS
-  -b, --broker-name=<value>                              Stored broker name. If not provided, uses the default broker.
-  -u, --username=<value>                                 (required) The name of the Client Username to update.
-  -v, --msg-vpn-name=<value>                             The name of the Message VPN.
-      --acl-profile-name=<value>                         The ACL Profile name for authorization.
-      --broker-id=<value>                                Stored broker identifier. If not provided, uses the default
-                                                         broker.
-      --client-profile-name=<value>                      The Client Profile name for connection settings.
-      --enabled                                          Enable or disable the Client Username.
-      --guaranteed-endpoint-permission-override-enabled  Enable or disable permission override for guaranteed endpoints.
-      --password=<value>                                 Update the password for authentication.
-      --subscription-manager-enabled                     Enable or disable subscription management capability.
+  -b, --broker-name=<value>                                   Stored broker name. If not provided, uses the default
+                                                              broker.
+  -u, --username=<value>                                      (required) The name of the Client Username to update.
+  -v, --msg-vpn-name=<value>                                  The name of the Message VPN.
+      --acl-profile-name=<value>                              The ACL Profile name for authorization.
+      --broker-id=<value>                                     Stored broker identifier. If not provided, uses the
+                                                              default broker.
+      --client-profile-name=<value>                           The Client Profile name for connection settings.
+      --[no-]enabled                                          Enable or disable the Client Username.
+      --[no-]guaranteed-endpoint-permission-override-enabled  Enable or disable permission override for guaranteed
+                                                              endpoints.
+      --password=<value>                                      Update the password for authentication.
+      --[no-]subscription-manager-enabled                     Enable or disable subscription management capability.
 
 GLOBAL FLAGS
   --json                Format output as json.
@@ -1220,6 +1222,8 @@ DESCRIPTION
 
 EXAMPLES
   $ sc broker client-username update --username=user1 --enabled
+
+  $ sc broker client-username update --username=user1 --no-enabled
 
   $ sc broker client-username update --username=user1 --acl-profile-name=new-acl
 
