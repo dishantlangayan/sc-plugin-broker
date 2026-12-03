@@ -13,6 +13,7 @@ Any attribute missing from the request will be left unchanged. The update of ins
 Note: Modifying aclProfileName or clientProfileName while enabled may be service impacting as the Client Username will be temporarily disabled to apply the change.`
   static override examples = [
     '<%= config.bin %> <%= command.id %> --username=user1 --enabled',
+    '<%= config.bin %> <%= command.id %> --username=user1 --no-enabled',
     '<%= config.bin %> <%= command.id %> --username=user1 --acl-profile-name=new-acl',
     '<%= config.bin %> <%= command.id %> --username=user1 --password=newPassword123',
     '<%= config.bin %> <%= command.id %> --username=admin --subscription-manager-enabled --guaranteed-endpoint-permission-override-enabled',
@@ -26,15 +27,18 @@ Note: Modifying aclProfileName or clientProfileName while enabled may be service
       description: 'The Client Profile name for connection settings.',
     }),
     'enabled': Flags.boolean({
+      allowNo: true,
       description: 'Enable or disable the Client Username.',
     }),
     'guaranteed-endpoint-permission-override-enabled': Flags.boolean({
+      allowNo: true,
       description: 'Enable or disable permission override for guaranteed endpoints.',
     }),
     'password': Flags.string({
       description: 'Update the password for authentication.',
     }),
     'subscription-manager-enabled': Flags.boolean({
+      allowNo: true,
       description: 'Enable or disable subscription management capability.',
     }),
     username: Flags.string({

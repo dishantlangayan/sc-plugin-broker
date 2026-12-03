@@ -67,6 +67,24 @@ describe('broker:client-username:update', () => {
       })
     })
 
+    it('should send enabled: false with --no-enabled', async () => {
+      await BrokerClientUsernameUpdate.run([
+        '--broker-name=test-broker',
+        '--username=testUser',
+        '--msg-vpn-name=default',
+        '--no-enabled',
+        '--no-subscription-manager-enabled',
+      ])
+
+      const patchCall = context.mockConnection.patch!.getCall(0)
+      const requestBody = patchCall.args[1]
+
+      expect(requestBody).to.deep.equal({
+        enabled: false,
+        subscriptionManagerEnabled: false,
+      })
+    })
+
     it('should not include clientUsername in request body', async () => {
       await BrokerClientUsernameUpdate.run([
         '--broker-name=test-broker',
