@@ -778,7 +778,12 @@ USAGE
     [--allow-guaranteed-msg-send-enabled] [--allow-shared-subscriptions-enabled] [--allow-transacted-sessions-enabled]
     [--api-queue-management-copy-from-on-create-name <value>] [--api-queue-management-copy-from-on-create-template-name
     <value>] [--compression-enabled] [--eliding-delay <value>] [--eliding-enabled]
-    [--tls-allow-downgrade-to-plain-text-enabled]
+    [--tls-allow-downgrade-to-plain-text-enabled] [--event-client-provisioned-endpoint-spool-usage-threshold <value>]
+    [--event-connection-count-per-client-username-threshold <value>] [--event-egress-flow-count-threshold <value>]
+    [--event-endpoint-count-per-client-username-threshold <value>] [--event-ingress-flow-count-threshold <value>]
+    [--event-service-smf-connection-count-per-client-username-threshold <value>]
+    [--event-service-web-connection-count-per-client-username-threshold <value>] [--event-subscription-count-threshold
+    <value>] [--event-transacted-session-count-threshold <value>] [--event-transaction-count-threshold <value>]
 
 FLAGS
   -b, --broker-name=<value>                                             Stored broker name. If not provided, uses the
@@ -814,6 +819,54 @@ FLAGS
       --[no-]tls-allow-downgrade-to-plain-text-enabled                  Enable or disable allowing a client to downgrade
                                                                         an encrypted connection to plain text.
 
+EVENT THRESHOLD FLAGS
+  --event-client-provisioned-endpoint-spool-usage-threshold=<value>           Thresholds for the spool usage event of
+                                                                              client-provisioned endpoints, relative to
+                                                                              their max spool usage. Format
+                                                                              <set>%:<clear>%, e.g. 80%:60% (percent
+                                                                              only).
+  --event-connection-count-per-client-username-threshold=<value>              Thresholds for the connections per client
+                                                                              username event, relative to the max
+                                                                              connection count per client username.
+                                                                              Format <set>:<clear>, e.g. 80%:60%
+                                                                              (percent) or 5000:4000 (absolute value).
+  --event-egress-flow-count-threshold=<value>                                 Thresholds for the transmit flows event,
+                                                                              relative to the max egress flow count.
+                                                                              Format <set>:<clear>, e.g. 80%:60%
+                                                                              (percent) or 5000:4000 (absolute value).
+  --event-endpoint-count-per-client-username-threshold=<value>                Thresholds for the endpoints per client
+                                                                              username event, relative to the max
+                                                                              endpoint count per client username. Format
+                                                                              <set>:<clear>, e.g. 80%:60% (percent) or
+                                                                              5000:4000 (absolute value).
+  --event-ingress-flow-count-threshold=<value>                                Thresholds for the receive flows event,
+                                                                              relative to the max ingress flow count.
+                                                                              Format <set>:<clear>, e.g. 80%:60%
+                                                                              (percent) or 5000:4000 (absolute value).
+  --event-service-smf-connection-count-per-client-username-threshold=<value>  Thresholds for the SMF connections per
+                                                                              client username event, relative to the SMF
+                                                                              max connection count per client username.
+                                                                              Format <set>:<clear>, e.g. 80%:60%
+                                                                              (percent) or 5000:4000 (absolute value).
+  --event-service-web-connection-count-per-client-username-threshold=<value>  Thresholds for the web connections per
+                                                                              client username event, relative to the web
+                                                                              max connection count per client username.
+                                                                              Format <set>:<clear>, e.g. 80%:60%
+                                                                              (percent) or 5000:4000 (absolute value).
+  --event-subscription-count-threshold=<value>                                Thresholds for the subscriptions event,
+                                                                              relative to the max subscription count.
+                                                                              Format <set>:<clear>, e.g. 80%:60%
+                                                                              (percent) or 5000:4000 (absolute value).
+  --event-transacted-session-count-threshold=<value>                          Thresholds for the transacted sessions
+                                                                              event, relative to the max transacted
+                                                                              session count. Format <set>:<clear>, e.g.
+                                                                              80%:60% (percent) or 5000:4000 (absolute
+                                                                              value).
+  --event-transaction-count-threshold=<value>                                 Thresholds for the transactions event,
+                                                                              relative to the max transaction count.
+                                                                              Format <set>:<clear>, e.g. 80%:60%
+                                                                              (percent) or 5000:4000 (absolute value).
+
 GLOBAL FLAGS
   --json                Format output as json.
   --log-level=<option>  [default: info] Specify level for logging.
@@ -831,6 +884,8 @@ EXAMPLES
   $ sc broker client-profile create --name=myProfile --allow-guaranteed-msg-receive-enabled --compression-enabled --eliding-enabled
 
   $ sc broker client-profile create --name=myProfile --no-allow-guaranteed-msg-send-enabled
+
+  $ sc broker client-profile create --name=myProfile --event-subscription-count-threshold=5000:4000
 ```
 
 _See code: [src/commands/broker/client-profile/create.ts](https://github.com/dishantlangayan/sc-plugin-broker/blob/v0.12.0/src/commands/broker/client-profile/create.ts)_
@@ -958,7 +1013,12 @@ USAGE
     [--allow-guaranteed-msg-send-enabled] [--allow-shared-subscriptions-enabled] [--allow-transacted-sessions-enabled]
     [--api-queue-management-copy-from-on-create-name <value>] [--api-queue-management-copy-from-on-create-template-name
     <value>] [--compression-enabled] [--eliding-delay <value>] [--eliding-enabled]
-    [--tls-allow-downgrade-to-plain-text-enabled]
+    [--tls-allow-downgrade-to-plain-text-enabled] [--event-client-provisioned-endpoint-spool-usage-threshold <value>]
+    [--event-connection-count-per-client-username-threshold <value>] [--event-egress-flow-count-threshold <value>]
+    [--event-endpoint-count-per-client-username-threshold <value>] [--event-ingress-flow-count-threshold <value>]
+    [--event-service-smf-connection-count-per-client-username-threshold <value>]
+    [--event-service-web-connection-count-per-client-username-threshold <value>] [--event-subscription-count-threshold
+    <value>] [--event-transacted-session-count-threshold <value>] [--event-transaction-count-threshold <value>]
 
 FLAGS
   -b, --broker-name=<value>                                             Stored broker name. If not provided, uses the
@@ -994,6 +1054,54 @@ FLAGS
       --[no-]tls-allow-downgrade-to-plain-text-enabled                  Enable or disable allowing a client to downgrade
                                                                         an encrypted connection to plain text.
 
+EVENT THRESHOLD FLAGS
+  --event-client-provisioned-endpoint-spool-usage-threshold=<value>           Thresholds for the spool usage event of
+                                                                              client-provisioned endpoints, relative to
+                                                                              their max spool usage. Format
+                                                                              <set>%:<clear>%, e.g. 80%:60% (percent
+                                                                              only).
+  --event-connection-count-per-client-username-threshold=<value>              Thresholds for the connections per client
+                                                                              username event, relative to the max
+                                                                              connection count per client username.
+                                                                              Format <set>:<clear>, e.g. 80%:60%
+                                                                              (percent) or 5000:4000 (absolute value).
+  --event-egress-flow-count-threshold=<value>                                 Thresholds for the transmit flows event,
+                                                                              relative to the max egress flow count.
+                                                                              Format <set>:<clear>, e.g. 80%:60%
+                                                                              (percent) or 5000:4000 (absolute value).
+  --event-endpoint-count-per-client-username-threshold=<value>                Thresholds for the endpoints per client
+                                                                              username event, relative to the max
+                                                                              endpoint count per client username. Format
+                                                                              <set>:<clear>, e.g. 80%:60% (percent) or
+                                                                              5000:4000 (absolute value).
+  --event-ingress-flow-count-threshold=<value>                                Thresholds for the receive flows event,
+                                                                              relative to the max ingress flow count.
+                                                                              Format <set>:<clear>, e.g. 80%:60%
+                                                                              (percent) or 5000:4000 (absolute value).
+  --event-service-smf-connection-count-per-client-username-threshold=<value>  Thresholds for the SMF connections per
+                                                                              client username event, relative to the SMF
+                                                                              max connection count per client username.
+                                                                              Format <set>:<clear>, e.g. 80%:60%
+                                                                              (percent) or 5000:4000 (absolute value).
+  --event-service-web-connection-count-per-client-username-threshold=<value>  Thresholds for the web connections per
+                                                                              client username event, relative to the web
+                                                                              max connection count per client username.
+                                                                              Format <set>:<clear>, e.g. 80%:60%
+                                                                              (percent) or 5000:4000 (absolute value).
+  --event-subscription-count-threshold=<value>                                Thresholds for the subscriptions event,
+                                                                              relative to the max subscription count.
+                                                                              Format <set>:<clear>, e.g. 80%:60%
+                                                                              (percent) or 5000:4000 (absolute value).
+  --event-transacted-session-count-threshold=<value>                          Thresholds for the transacted sessions
+                                                                              event, relative to the max transacted
+                                                                              session count. Format <set>:<clear>, e.g.
+                                                                              80%:60% (percent) or 5000:4000 (absolute
+                                                                              value).
+  --event-transaction-count-threshold=<value>                                 Thresholds for the transactions event,
+                                                                              relative to the max transaction count.
+                                                                              Format <set>:<clear>, e.g. 80%:60%
+                                                                              (percent) or 5000:4000 (absolute value).
+
 GLOBAL FLAGS
   --json                Format output as json.
   --log-level=<option>  [default: info] Specify level for logging.
@@ -1011,6 +1119,8 @@ EXAMPLES
   $ sc broker client-profile update --name=myProfile --no-eliding-enabled
 
   $ sc broker client-profile update --name=myProfile --eliding-delay=100
+
+  $ sc broker client-profile update --name=myProfile --event-egress-flow-count-threshold=90%:70%
 ```
 
 _See code: [src/commands/broker/client-profile/update.ts](https://github.com/dishantlangayan/sc-plugin-broker/blob/v0.12.0/src/commands/broker/client-profile/update.ts)_
@@ -1392,7 +1502,14 @@ USAGE
     <value>] [--authentication-basic-enabled] [--authentication-basic-type internal|ldap|none|radius] [--enabled]
     [--event-large-msg-threshold <value>] [--max-connection-count <value>] [--max-egress-flow-count <value>]
     [--max-endpoint-count <value>] [--max-ingress-flow-count <value>] [-s <value>] [--max-subscription-count <value>]
-    [--max-transacted-session-count <value>] [--max-transaction-count <value>]
+    [--max-transacted-session-count <value>] [--max-transaction-count <value>] [--event-connection-count-threshold
+    <value>] [--event-egress-flow-count-threshold <value>] [--event-egress-msg-rate-threshold <value>]
+    [--event-endpoint-count-threshold <value>] [--event-ingress-flow-count-threshold <value>]
+    [--event-ingress-msg-rate-threshold <value>] [--event-msg-spool-usage-threshold <value>]
+    [--event-service-amqp-connection-count-threshold <value>] [--event-service-mqtt-connection-count-threshold <value>]
+    [--event-service-rest-incoming-connection-count-threshold <value>] [--event-service-smf-connection-count-threshold
+    <value>] [--event-service-web-connection-count-threshold <value>] [--event-subscription-count-threshold <value>]
+    [--event-transacted-session-count-threshold <value>] [--event-transaction-count-threshold <value>]
 
 FLAGS
   -b, --broker-name=<value>                   Stored broker name. If not provided, uses the default broker.
@@ -1420,6 +1537,65 @@ FLAGS
                                               Message VPN.
       --max-transaction-count=<value>         The maximum number of transactions that can be created in the Message VPN.
 
+EVENT THRESHOLD FLAGS
+  --event-connection-count-threshold=<value>                        Thresholds for the client connections event,
+                                                                    relative to the max connection count. Format
+                                                                    <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000
+                                                                    (absolute value).
+  --event-egress-flow-count-threshold=<value>                       Thresholds for the transmit flows event, relative to
+                                                                    the max egress flow count. Format <set>:<clear>,
+                                                                    e.g. 80%:60% (percent) or 5000:4000 (absolute
+                                                                    value).
+  --event-egress-msg-rate-threshold=<value>                         Thresholds for the egress message rate event, in
+                                                                    messages per second. Format <set>:<clear>, e.g.
+                                                                    5000:4000 (absolute value only).
+  --event-endpoint-count-threshold=<value>                          Thresholds for the endpoints event, relative to the
+                                                                    max endpoint count. Format <set>:<clear>, e.g.
+                                                                    80%:60% (percent) or 5000:4000 (absolute value).
+  --event-ingress-flow-count-threshold=<value>                      Thresholds for the receive flows event, relative to
+                                                                    the max ingress flow count. Format <set>:<clear>,
+                                                                    e.g. 80%:60% (percent) or 5000:4000 (absolute
+                                                                    value).
+  --event-ingress-msg-rate-threshold=<value>                        Thresholds for the ingress message rate event, in
+                                                                    messages per second. Format <set>:<clear>, e.g.
+                                                                    5000:4000 (absolute value only).
+  --event-msg-spool-usage-threshold=<value>                         Thresholds for the message spool usage event,
+                                                                    relative to the max message spool usage. Format
+                                                                    <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000
+                                                                    (absolute value).
+  --event-service-amqp-connection-count-threshold=<value>           Thresholds for the AMQP client connections event,
+                                                                    relative to the AMQP max connection count. Format
+                                                                    <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000
+                                                                    (absolute value).
+  --event-service-mqtt-connection-count-threshold=<value>           Thresholds for the MQTT client connections event,
+                                                                    relative to the MQTT max connection count. Format
+                                                                    <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000
+                                                                    (absolute value).
+  --event-service-rest-incoming-connection-count-threshold=<value>  Thresholds for the incoming REST client connections
+                                                                    event, relative to the REST incoming max connection
+                                                                    count. Format <set>:<clear>, e.g. 80%:60% (percent)
+                                                                    or 5000:4000 (absolute value).
+  --event-service-smf-connection-count-threshold=<value>            Thresholds for the SMF client connections event,
+                                                                    relative to the SMF max connection count. Format
+                                                                    <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000
+                                                                    (absolute value).
+  --event-service-web-connection-count-threshold=<value>            Thresholds for the web client connections event,
+                                                                    relative to the web max connection count. Format
+                                                                    <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000
+                                                                    (absolute value).
+  --event-subscription-count-threshold=<value>                      Thresholds for the subscriptions event, relative to
+                                                                    the max subscription count. Format <set>:<clear>,
+                                                                    e.g. 80%:60% (percent) or 5000:4000 (absolute
+                                                                    value).
+  --event-transacted-session-count-threshold=<value>                Thresholds for the transacted sessions event,
+                                                                    relative to the max transacted session count. Format
+                                                                    <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000
+                                                                    (absolute value).
+  --event-transaction-count-threshold=<value>                       Thresholds for the transactions event, relative to
+                                                                    the max transaction count. Format <set>:<clear>,
+                                                                    e.g. 80%:60% (percent) or 5000:4000 (absolute
+                                                                    value).
+
 GLOBAL FLAGS
   --json                Format output as json.
   --log-level=<option>  [default: info] Specify level for logging.
@@ -1434,6 +1610,8 @@ EXAMPLES
   $ sc broker msg-vpn create --name=myVpn --no-enabled --max-connection-count=100 --max-msg-spool-usage=1024
 
   $ sc broker msg-vpn create --name=myVpn --authentication-basic-type=internal --authentication-basic-enabled
+
+  $ sc broker msg-vpn create --name=myVpn --event-connection-count-threshold=80%:60% --event-egress-msg-rate-threshold=4000000:3000000
 ```
 
 _See code: [src/commands/broker/msg-vpn/create.ts](https://github.com/dishantlangayan/sc-plugin-broker/blob/v0.12.0/src/commands/broker/msg-vpn/create.ts)_
@@ -1557,7 +1735,14 @@ USAGE
     <value>] [--authentication-basic-enabled] [--authentication-basic-type internal|ldap|none|radius] [--enabled]
     [--event-large-msg-threshold <value>] [--max-connection-count <value>] [--max-egress-flow-count <value>]
     [--max-endpoint-count <value>] [--max-ingress-flow-count <value>] [-s <value>] [--max-subscription-count <value>]
-    [--max-transacted-session-count <value>] [--max-transaction-count <value>]
+    [--max-transacted-session-count <value>] [--max-transaction-count <value>] [--event-connection-count-threshold
+    <value>] [--event-egress-flow-count-threshold <value>] [--event-egress-msg-rate-threshold <value>]
+    [--event-endpoint-count-threshold <value>] [--event-ingress-flow-count-threshold <value>]
+    [--event-ingress-msg-rate-threshold <value>] [--event-msg-spool-usage-threshold <value>]
+    [--event-service-amqp-connection-count-threshold <value>] [--event-service-mqtt-connection-count-threshold <value>]
+    [--event-service-rest-incoming-connection-count-threshold <value>] [--event-service-smf-connection-count-threshold
+    <value>] [--event-service-web-connection-count-threshold <value>] [--event-subscription-count-threshold <value>]
+    [--event-transacted-session-count-threshold <value>] [--event-transaction-count-threshold <value>]
 
 FLAGS
   -b, --broker-name=<value>                   Stored broker name. If not provided, uses the default broker.
@@ -1585,6 +1770,65 @@ FLAGS
                                               Message VPN.
       --max-transaction-count=<value>         The maximum number of transactions that can be created in the Message VPN.
 
+EVENT THRESHOLD FLAGS
+  --event-connection-count-threshold=<value>                        Thresholds for the client connections event,
+                                                                    relative to the max connection count. Format
+                                                                    <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000
+                                                                    (absolute value).
+  --event-egress-flow-count-threshold=<value>                       Thresholds for the transmit flows event, relative to
+                                                                    the max egress flow count. Format <set>:<clear>,
+                                                                    e.g. 80%:60% (percent) or 5000:4000 (absolute
+                                                                    value).
+  --event-egress-msg-rate-threshold=<value>                         Thresholds for the egress message rate event, in
+                                                                    messages per second. Format <set>:<clear>, e.g.
+                                                                    5000:4000 (absolute value only).
+  --event-endpoint-count-threshold=<value>                          Thresholds for the endpoints event, relative to the
+                                                                    max endpoint count. Format <set>:<clear>, e.g.
+                                                                    80%:60% (percent) or 5000:4000 (absolute value).
+  --event-ingress-flow-count-threshold=<value>                      Thresholds for the receive flows event, relative to
+                                                                    the max ingress flow count. Format <set>:<clear>,
+                                                                    e.g. 80%:60% (percent) or 5000:4000 (absolute
+                                                                    value).
+  --event-ingress-msg-rate-threshold=<value>                        Thresholds for the ingress message rate event, in
+                                                                    messages per second. Format <set>:<clear>, e.g.
+                                                                    5000:4000 (absolute value only).
+  --event-msg-spool-usage-threshold=<value>                         Thresholds for the message spool usage event,
+                                                                    relative to the max message spool usage. Format
+                                                                    <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000
+                                                                    (absolute value).
+  --event-service-amqp-connection-count-threshold=<value>           Thresholds for the AMQP client connections event,
+                                                                    relative to the AMQP max connection count. Format
+                                                                    <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000
+                                                                    (absolute value).
+  --event-service-mqtt-connection-count-threshold=<value>           Thresholds for the MQTT client connections event,
+                                                                    relative to the MQTT max connection count. Format
+                                                                    <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000
+                                                                    (absolute value).
+  --event-service-rest-incoming-connection-count-threshold=<value>  Thresholds for the incoming REST client connections
+                                                                    event, relative to the REST incoming max connection
+                                                                    count. Format <set>:<clear>, e.g. 80%:60% (percent)
+                                                                    or 5000:4000 (absolute value).
+  --event-service-smf-connection-count-threshold=<value>            Thresholds for the SMF client connections event,
+                                                                    relative to the SMF max connection count. Format
+                                                                    <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000
+                                                                    (absolute value).
+  --event-service-web-connection-count-threshold=<value>            Thresholds for the web client connections event,
+                                                                    relative to the web max connection count. Format
+                                                                    <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000
+                                                                    (absolute value).
+  --event-subscription-count-threshold=<value>                      Thresholds for the subscriptions event, relative to
+                                                                    the max subscription count. Format <set>:<clear>,
+                                                                    e.g. 80%:60% (percent) or 5000:4000 (absolute
+                                                                    value).
+  --event-transacted-session-count-threshold=<value>                Thresholds for the transacted sessions event,
+                                                                    relative to the max transacted session count. Format
+                                                                    <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000
+                                                                    (absolute value).
+  --event-transaction-count-threshold=<value>                       Thresholds for the transactions event, relative to
+                                                                    the max transaction count. Format <set>:<clear>,
+                                                                    e.g. 80%:60% (percent) or 5000:4000 (absolute
+                                                                    value).
+
 GLOBAL FLAGS
   --json                Format output as json.
   --log-level=<option>  [default: info] Specify level for logging.
@@ -1601,6 +1845,8 @@ EXAMPLES
   $ sc broker msg-vpn update --name=myVpn --max-connection-count=200 --max-msg-spool-usage=2048
 
   $ sc broker msg-vpn update --name=myVpn --no-enabled
+
+  $ sc broker msg-vpn update --name=myVpn --event-msg-spool-usage-threshold=90%:75%
 ```
 
 _See code: [src/commands/broker/msg-vpn/update.ts](https://github.com/dishantlangayan/sc-plugin-broker/blob/v0.12.0/src/commands/broker/msg-vpn/update.ts)_
@@ -1615,7 +1861,8 @@ USAGE
     <value>] [-v <value>] [-a exclusive|non-exclusive] [--dead-msg-queue <value>] [--durability-override
     none|non-durable|durable] [--max-bind-count <value>] [--max-delivered-unacked-msgs-per-flow <value>] [--max-msg-size
     <value>] [-s <value>] [--max-redelivery-count <value>] [--max-ttl <value>] [-p
-    consume|delete|modify-topic|no-access|read-only] [-f <value>]
+    consume|delete|modify-topic|no-access|read-only] [-f <value>] [--event-bind-count-threshold <value>]
+    [--event-msg-spool-usage-threshold <value>] [--event-reject-low-priority-msg-limit-threshold <value>]
 
 FLAGS
   -a, --access-type=<option>                         The access type for queues created from this template.
@@ -1646,6 +1893,18 @@ FLAGS
       --max-ttl=<value>                              The maximum time in seconds a message can stay in queues created
                                                      from this template when respect-ttl-enabled is true.
 
+EVENT THRESHOLD FLAGS
+  --event-bind-count-threshold=<value>                     Thresholds for the consumer flows event, relative to the max
+                                                           bind count. Format <set>:<clear>, e.g. 80%:60% (percent) or
+                                                           5000:4000 (absolute value).
+  --event-msg-spool-usage-threshold=<value>                Thresholds for the message spool usage event, relative to the
+                                                           max message spool usage. Format <set>:<clear>, e.g. 80%:60%
+                                                           (percent) or 5000:4000 (absolute value).
+  --event-reject-low-priority-msg-limit-threshold=<value>  Thresholds for the low-priority messages rejected event,
+                                                           relative to the reject low priority message limit. Format
+                                                           <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000 (absolute
+                                                           value).
+
 GLOBAL FLAGS
   --json                Format output as json.
   --log-level=<option>  [default: info] Specify level for logging.
@@ -1663,6 +1922,8 @@ EXAMPLES
   $ sc broker queue-template create --name=myTemplate --access-type=non-exclusive --max-msg-spool-usage=1024 --permission=consume
 
   $ sc broker queue-template create --name=myTemplate --queue-name-filter="order.*"
+
+  $ sc broker queue-template create --name=myTemplate --event-bind-count-threshold=80%:60%
 ```
 
 _See code: [src/commands/broker/queue-template/create.ts](https://github.com/dishantlangayan/sc-plugin-broker/blob/v0.12.0/src/commands/broker/queue-template/create.ts)_
@@ -1793,7 +2054,8 @@ USAGE
     <value>] [-v <value>] [-a exclusive|non-exclusive] [--dead-msg-queue <value>] [--durability-override
     none|non-durable|durable] [--max-bind-count <value>] [--max-delivered-unacked-msgs-per-flow <value>] [--max-msg-size
     <value>] [-s <value>] [--max-redelivery-count <value>] [--max-ttl <value>] [-p
-    consume|delete|modify-topic|no-access|read-only] [-f <value>]
+    consume|delete|modify-topic|no-access|read-only] [-f <value>] [--event-bind-count-threshold <value>]
+    [--event-msg-spool-usage-threshold <value>] [--event-reject-low-priority-msg-limit-threshold <value>]
 
 FLAGS
   -a, --access-type=<option>                         The access type for queues created from this template.
@@ -1824,6 +2086,18 @@ FLAGS
       --max-ttl=<value>                              The maximum time in seconds a message can stay in queues created
                                                      from this template when respect-ttl-enabled is true.
 
+EVENT THRESHOLD FLAGS
+  --event-bind-count-threshold=<value>                     Thresholds for the consumer flows event, relative to the max
+                                                           bind count. Format <set>:<clear>, e.g. 80%:60% (percent) or
+                                                           5000:4000 (absolute value).
+  --event-msg-spool-usage-threshold=<value>                Thresholds for the message spool usage event, relative to the
+                                                           max message spool usage. Format <set>:<clear>, e.g. 80%:60%
+                                                           (percent) or 5000:4000 (absolute value).
+  --event-reject-low-priority-msg-limit-threshold=<value>  Thresholds for the low-priority messages rejected event,
+                                                           relative to the reject low priority message limit. Format
+                                                           <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000 (absolute
+                                                           value).
+
 GLOBAL FLAGS
   --json                Format output as json.
   --log-level=<option>  [default: info] Specify level for logging.
@@ -1841,6 +2115,8 @@ EXAMPLES
   $ sc broker queue-template update --name=myTemplate --max-msg-spool-usage=1024 --max-ttl=3600
 
   $ sc broker queue-template update --name=myTemplate --queue-name-filter="order.*"
+
+  $ sc broker queue-template update --name=myTemplate --event-msg-spool-usage-threshold=90%:70%
 ```
 
 _See code: [src/commands/broker/queue-template/update.ts](https://github.com/dishantlangayan/sc-plugin-broker/blob/v0.12.0/src/commands/broker/queue-template/update.ts)_
@@ -1854,7 +2130,8 @@ USAGE
   $ sc broker queue create -n <value> [--json] [--log-level debug|warn|error|info|trace] [--broker-id <value> | -b
     <value>] [-v <value>] [-a exclusive|non-exclusive] [--dead-msg-queue <value>] [--egress-enabled] [--ingress-enabled]
     [-s <value>] [--max-redelivery-count <value>] [--max-ttl <value>] [-o <value>] [-p
-    consume|delete|modify-topic|no-access|read-only] [--respect-ttl-enabled]
+    consume|delete|modify-topic|no-access|read-only] [--respect-ttl-enabled] [--event-bind-count-threshold <value>]
+    [--event-msg-spool-usage-threshold <value>] [--event-reject-low-priority-msg-limit-threshold <value>]
 
 FLAGS
   -a, --access-type=<option>          The access type for the queue.
@@ -1877,6 +2154,18 @@ FLAGS
                                       respect-ttl-enabled is true.
       --[no-]respect-ttl-enabled      Enable or disable the respecting of the time-to-live (TTL) for messages.
 
+EVENT THRESHOLD FLAGS
+  --event-bind-count-threshold=<value>                     Thresholds for the consumer flows event, relative to the max
+                                                           bind count. Format <set>:<clear>, e.g. 80%:60% (percent) or
+                                                           5000:4000 (absolute value).
+  --event-msg-spool-usage-threshold=<value>                Thresholds for the message spool usage event, relative to the
+                                                           max message spool usage. Format <set>:<clear>, e.g. 80%:60%
+                                                           (percent) or 5000:4000 (absolute value).
+  --event-reject-low-priority-msg-limit-threshold=<value>  Thresholds for the low-priority messages rejected event,
+                                                           relative to the reject low priority message limit. Format
+                                                           <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000 (absolute
+                                                           value).
+
 GLOBAL FLAGS
   --json                Format output as json.
   --log-level=<option>  [default: info] Specify level for logging.
@@ -1889,6 +2178,8 @@ EXAMPLES
   $ sc broker queue create --name=myQueue
 
   $ sc broker queue create --name=myQueue --access-type=non-exclusive --max-msg-spool-usage=1024 --egress-enabled --ingress-enabled
+
+  $ sc broker queue create --name=myQueue --event-bind-count-threshold=80%:60% --event-msg-spool-usage-threshold=25%:18%
 ```
 
 _See code: [src/commands/broker/queue/create.ts](https://github.com/dishantlangayan/sc-plugin-broker/blob/v0.12.0/src/commands/broker/queue/create.ts)_
@@ -2096,7 +2387,8 @@ USAGE
   $ sc broker queue update -n <value> [--json] [--log-level debug|warn|error|info|trace] [--broker-id <value> | -b
     <value>] [-v <value>] [-a exclusive|non-exclusive] [--dead-msg-queue <value>] [--egress-enabled] [--ingress-enabled]
     [-s <value>] [--max-redelivery-count <value>] [--max-ttl <value>] [-o <value>] [-p
-    consume|delete|modify-topic|no-access|read-only] [--respect-ttl-enabled]
+    consume|delete|modify-topic|no-access|read-only] [--respect-ttl-enabled] [--event-bind-count-threshold <value>]
+    [--event-msg-spool-usage-threshold <value>] [--event-reject-low-priority-msg-limit-threshold <value>]
 
 FLAGS
   -a, --access-type=<option>          The access type for the queue.
@@ -2118,6 +2410,18 @@ FLAGS
                                       respect-ttl-enabled is true.
       --[no-]respect-ttl-enabled      Enable or disable the respecting of the time-to-live (TTL) for messages.
 
+EVENT THRESHOLD FLAGS
+  --event-bind-count-threshold=<value>                     Thresholds for the consumer flows event, relative to the max
+                                                           bind count. Format <set>:<clear>, e.g. 80%:60% (percent) or
+                                                           5000:4000 (absolute value).
+  --event-msg-spool-usage-threshold=<value>                Thresholds for the message spool usage event, relative to the
+                                                           max message spool usage. Format <set>:<clear>, e.g. 80%:60%
+                                                           (percent) or 5000:4000 (absolute value).
+  --event-reject-low-priority-msg-limit-threshold=<value>  Thresholds for the low-priority messages rejected event,
+                                                           relative to the reject low priority message limit. Format
+                                                           <set>:<clear>, e.g. 80%:60% (percent) or 5000:4000 (absolute
+                                                           value).
+
 GLOBAL FLAGS
   --json                Format output as json.
   --log-level=<option>  [default: info] Specify level for logging.
@@ -2134,6 +2438,8 @@ EXAMPLES
   $ sc broker queue update --name=myQueue --max-msg-spool-usage=1024 --max-ttl=3600
 
   $ sc broker queue update --name=myQueue --no-egress-enabled
+
+  $ sc broker queue update --name=myQueue --event-msg-spool-usage-threshold=90%:70%
 ```
 
 _See code: [src/commands/broker/queue/update.ts](https://github.com/dishantlangayan/sc-plugin-broker/blob/v0.12.0/src/commands/broker/queue/update.ts)_
