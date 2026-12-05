@@ -2,13 +2,15 @@
  * SEMP Config and Monitor API type definitions for MsgVpn operations
  */
 
+import {MsgVpnEventThresholds} from './event-threshold.js'
+
 /** Basic authentication types supported by a Message VPN */
 export type MsgVpnAuthenticationBasicType = 'internal' | 'ldap' | 'none' | 'radius'
 
 /**
  * Request body for creating a Message VPN via SEMP Config API
  */
-export interface MsgVpnCreateRequest {
+export interface MsgVpnCreateRequest extends MsgVpnEventThresholds {
   authenticationBasicEnabled?: boolean
   authenticationBasicType?: MsgVpnAuthenticationBasicType
   enabled?: boolean
@@ -29,7 +31,7 @@ export interface MsgVpnCreateRequest {
  * All fields are optional since PATCH only updates provided values.
  * Note: msgVpnName is NOT included - it's in the URL path for updates.
  */
-export interface MsgVpnUpdateRequest {
+export interface MsgVpnUpdateRequest extends MsgVpnEventThresholds {
   authenticationBasicEnabled?: boolean
   authenticationBasicType?: MsgVpnAuthenticationBasicType
   enabled?: boolean
@@ -92,7 +94,7 @@ export interface SempMeta {
  * Message VPN object returned by SEMP Monitor API
  * Contains operational state and statistics
  */
-export interface MsgVpnMonitor {
+export interface MsgVpnMonitor extends MsgVpnEventThresholds {
   [key: string]: unknown // Allow additional SEMP fields
   authenticationBasicEnabled?: boolean
   authenticationBasicType?: MsgVpnAuthenticationBasicType

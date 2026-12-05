@@ -151,4 +151,21 @@ describe('broker:msg-vpn:create', () => {
       expect(context.mockConnection.post!.called).to.be.false
     })
   })
+
+  describe('Event Thresholds', () => {
+    beforeEach(() => {
+      stubCommandMethod(context.sandbox, BrokerMsgVpnCreate, 'getBrokerAuthManager', context.mockBrokerAuthManager)
+      context.sandbox.stub(BrokerMsgVpnCreate.prototype, 'log')
+    })
+
+    it('should map threshold flags to SEMP threshold objects', async () => {
+      await BrokerMsgVpnCreate.run([
+        '--broker-name=test-broker',
+        '--name=testVpn',
+        '--event-egress-msg-rate-threshold=4000000:3000000',
+      ])
+
+      expect(context.mockConnection.post!.getCall(0).args[1]).to.deep.include({eventEgressMsgRateThreshold: {clearValue: 3_000_000, setValue: 4_000_000}})
+    })
+  })
 })

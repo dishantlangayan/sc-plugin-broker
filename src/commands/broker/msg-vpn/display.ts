@@ -1,6 +1,7 @@
 import {printObjectAsKeyValueTable} from '@dishantlangayan/sc-cli-core'
 import {Flags} from '@oclif/core'
 
+import {formatThresholdsForDisplay} from '../../../lib/event-thresholds.js'
 import {ScBrokerCommand} from '../../../lib/sc-broker-command.js'
 import {MsgVpnMonitorResponse} from '../../../types/msgvpn.js'
 
@@ -31,7 +32,7 @@ Retrieves and displays detailed information about a Message VPN using the SEMP M
 
     // Display results
     this.log('\n=== Message VPN Details ===\n')
-    this.log(printObjectAsKeyValueTable(sempResp.data as unknown as Record<string, unknown>))
+    this.log(printObjectAsKeyValueTable(formatThresholdsForDisplay(sempResp.data as unknown as Record<string, unknown>)))
 
     return sempResp
   }

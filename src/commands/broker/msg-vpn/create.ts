@@ -1,6 +1,7 @@
 import {printObjectAsKeyValueTable} from '@dishantlangayan/sc-cli-core'
 import {Flags} from '@oclif/core'
 
+import {buildThresholdBody, formatThresholdsForDisplay, MSG_VPN_EVENT_THRESHOLDS, thresholdFlags} from '../../../lib/event-thresholds.js'
 import {ScBrokerCommand} from '../../../lib/sc-broker-command.js'
 import {MsgVpnAuthenticationBasicType, MsgVpnCreateRequest, MsgVpnCreateResponse} from '../../../types/msgvpn.js'
 
@@ -12,6 +13,7 @@ export default class BrokerMsgVpnCreate extends ScBrokerCommand<typeof BrokerMsg
     '<%= config.bin %> <%= command.id %> --name=myVpn',
     '<%= config.bin %> <%= command.id %> --name=myVpn --no-enabled --max-connection-count=100 --max-msg-spool-usage=1024',
     '<%= config.bin %> <%= command.id %> --name=myVpn --authentication-basic-type=internal --authentication-basic-enabled',
+    '<%= config.bin %> <%= command.id %> --name=myVpn --event-connection-count-threshold=80%:60% --event-egress-msg-rate-threshold=4000000:3000000',
   ]
   static override flags = {    ...ScBrokerCommand.brokerFlags,
     'authentication-basic-enabled': Flags.boolean({
@@ -69,6 +71,7 @@ export default class BrokerMsgVpnCreate extends ScBrokerCommand<typeof BrokerMsg
       description: 'The name of the Message VPN to create.',
       required: true,
     }),
+    ...thresholdFlags(MSG_VPN_EVENT_THRESHOLDS),
   }
   // This command manages Message VPNs directly; the target VPN is identified
   // by the --name flag rather than the VPN-scoped -v/--msg-vpn-name flag.
@@ -88,14 +91,14 @@ export default class BrokerMsgVpnCreate extends ScBrokerCommand<typeof BrokerMsg
     }
 
     // Build Message VPN creation request body
-    const vpnBody: MsgVpnCreateRequest = this.buildMsgVpnRequest(flags)
+    const vpnBody: MsgVpnCreateRequest = {...this.buildMsgVpnRequest(flags), ...buildThresholdBody(MSG_VPN_EVENT_THRESHOLDS, flags)}
 
     // Make SEMP Config API call to create the Message VPN
     const endpoint = `/SEMP/v2/config/msgVpns`
     const sempResp = await this.sempConn.post<MsgVpnCreateResponse>(endpoint, vpnBody)
 
     // Display results
-    this.log(printObjectAsKeyValueTable(sempResp.data as unknown as Record<string, unknown>))
+    this.log(printObjectAsKeyValueTable(formatThresholdsForDisplay(sempResp.data as unknown as Record<string, unknown>)))
 
     return sempResp
   }

@@ -1,6 +1,7 @@
 import {printObjectAsKeyValueTable} from '@dishantlangayan/sc-cli-core'
 import {Flags} from '@oclif/core'
 
+import {buildThresholdBody, formatThresholdsForDisplay, MSG_VPN_EVENT_THRESHOLDS, thresholdFlags} from '../../../lib/event-thresholds.js'
 import {ScBrokerCommand} from '../../../lib/sc-broker-command.js'
 import {MsgVpnAuthenticationBasicType, MsgVpnUpdateRequest, MsgVpnUpdateResponse} from '../../../types/msgvpn.js'
 
@@ -14,6 +15,7 @@ Any attribute missing from the request will be left unchanged.`
     '<%= config.bin %> <%= command.id %> --name=myVpn --enabled',
     '<%= config.bin %> <%= command.id %> --name=myVpn --max-connection-count=200 --max-msg-spool-usage=2048',
     '<%= config.bin %> <%= command.id %> --name=myVpn --no-enabled',
+    '<%= config.bin %> <%= command.id %> --name=myVpn --event-msg-spool-usage-threshold=90%:75%',
   ]
   static override flags = {    ...ScBrokerCommand.brokerFlags,
     'authentication-basic-enabled': Flags.boolean({
@@ -70,6 +72,7 @@ Any attribute missing from the request will be left unchanged.`
       description: 'The name of the Message VPN to update.',
       required: true,
     }),
+    ...thresholdFlags(MSG_VPN_EVENT_THRESHOLDS),
   }
   // This command manages Message VPNs directly; the target VPN is identified
   // by the --name flag rather than the VPN-scoped -v/--msg-vpn-name flag.
@@ -79,14 +82,14 @@ Any attribute missing from the request will be left unchanged.`
     const {flags} = await this.parse(BrokerMsgVpnUpdate)
 
     // Build Message VPN update request body (only includes provided flags)
-    const updateBody: MsgVpnUpdateRequest = this.buildMsgVpnUpdateRequest(flags)
+    const updateBody: MsgVpnUpdateRequest = {...this.buildMsgVpnUpdateRequest(flags), ...buildThresholdBody(MSG_VPN_EVENT_THRESHOLDS, flags)}
 
     // Make SEMP Config API call to update the Message VPN
     const endpoint = `/SEMP/v2/config/msgVpns/${flags.name}`
     const sempResp = await this.sempConn.patch<MsgVpnUpdateResponse>(endpoint, updateBody)
 
     // Display results
-    this.log(printObjectAsKeyValueTable(sempResp.data as unknown as Record<string, unknown>))
+    this.log(printObjectAsKeyValueTable(formatThresholdsForDisplay(sempResp.data as unknown as Record<string, unknown>)))
 
     return sempResp
   }
