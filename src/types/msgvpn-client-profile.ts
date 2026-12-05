@@ -2,10 +2,12 @@
  * SEMP Config API type definitions for MsgVpnClientProfile operations
  */
 
+import {ClientProfileEventThresholds} from './event-threshold.js'
+
 /**
  * Request body for creating a client profile via SEMP Config API
  */
-export interface MsgVpnClientProfileCreateRequest {
+export interface MsgVpnClientProfileCreateRequest extends ClientProfileEventThresholds {
   allowBridgeConnectionsEnabled?: boolean
   allowGuaranteedEndpointCreateDurability?: 'all' | 'durable' | 'non-durable'
   allowGuaranteedEndpointCreateEnabled?: boolean
@@ -27,7 +29,7 @@ export interface MsgVpnClientProfileCreateRequest {
  * All fields are optional since PATCH only updates provided values
  * Note: clientProfileName is NOT included - it's in the URL path for updates
  */
-export interface MsgVpnClientProfileUpdateRequest {
+export interface MsgVpnClientProfileUpdateRequest extends ClientProfileEventThresholds {
   allowBridgeConnectionsEnabled?: boolean
   allowGuaranteedEndpointCreateDurability?: 'all' | 'durable' | 'non-durable'
   allowGuaranteedEndpointCreateEnabled?: boolean
@@ -101,7 +103,7 @@ export interface MsgVpnClientProfileMonitorResponse {
  * Client Profile object returned by SEMP Monitor API
  * Contains operational state and configuration
  */
-export interface MsgVpnClientProfileMonitor {
+export interface MsgVpnClientProfileMonitor extends ClientProfileEventThresholds {
   [key: string]: unknown // Allow additional SEMP fields
   allowBridgeConnectionsEnabled?: boolean
   allowGuaranteedEndpointCreateDurability?: 'all' | 'durable' | 'non-durable'

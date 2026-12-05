@@ -1,6 +1,7 @@
 import {printObjectAsKeyValueTable} from '@dishantlangayan/sc-cli-core'
 import {Flags} from '@oclif/core'
 
+import {buildThresholdBody, CLIENT_PROFILE_EVENT_THRESHOLDS, formatThresholdsForDisplay, thresholdFlags} from '../../../lib/event-thresholds.js'
 import {ScBrokerCommand} from '../../../lib/sc-broker-command.js'
 import {
   MsgVpnClientProfileUpdateRequest,
@@ -16,6 +17,7 @@ Updates the configuration of an existing Client Profile. Only provided attribute
     '<%= config.bin %> <%= command.id %> --name=myProfile --compression-enabled',
     '<%= config.bin %> <%= command.id %> --name=myProfile --no-eliding-enabled',
     '<%= config.bin %> <%= command.id %> --name=myProfile --eliding-delay=100',
+    '<%= config.bin %> <%= command.id %> --name=myProfile --event-egress-flow-count-threshold=90%:70%',
   ]
   static override flags = {
     ...ScBrokerCommand.baseFlags,
@@ -74,6 +76,7 @@ Updates the configuration of an existing Client Profile. Only provided attribute
       allowNo: true,
       description: 'Enable or disable allowing a client to downgrade an encrypted connection to plain text.',
     }),
+    ...thresholdFlags(CLIENT_PROFILE_EVENT_THRESHOLDS),
   }
 
   public async run(): Promise<MsgVpnClientProfileUpdateResponse> {
@@ -81,14 +84,14 @@ Updates the configuration of an existing Client Profile. Only provided attribute
     const clientProfileName = flags.name
 
     // Build client profile update request body
-    const updateBody: MsgVpnClientProfileUpdateRequest = this.buildClientProfileUpdateRequest(flags)
+    const updateBody: MsgVpnClientProfileUpdateRequest = {...this.buildClientProfileUpdateRequest(flags), ...buildThresholdBody(CLIENT_PROFILE_EVENT_THRESHOLDS, flags)}
 
     // Make SEMP Config API call to update the client profile
     const endpoint = `/SEMP/v2/config/msgVpns/${this.msgVpnName}/clientProfiles/${clientProfileName}`
     const sempResp = await this.sempConn.patch<MsgVpnClientProfileUpdateResponse>(endpoint, updateBody)
 
     // Display results
-    this.log(printObjectAsKeyValueTable(sempResp.data as unknown as Record<string, unknown>))
+    this.log(printObjectAsKeyValueTable(formatThresholdsForDisplay(sempResp.data as unknown as Record<string, unknown>)))
 
     return sempResp
   }

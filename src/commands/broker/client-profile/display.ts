@@ -1,6 +1,7 @@
 import {printObjectAsKeyValueTable} from '@dishantlangayan/sc-cli-core'
 import {Flags} from '@oclif/core'
 
+import {formatThresholdsForDisplay} from '../../../lib/event-thresholds.js'
 import {ScBrokerCommand} from '../../../lib/sc-broker-command.js'
 import {MsgVpnClientProfileMonitorResponse} from '../../../types/msgvpn-client-profile.js'
 
@@ -31,7 +32,7 @@ Retrieves and displays detailed information about a specific Client Profile usin
 
     // Display results
     this.log('\n=== Client Profile Details ===\n')
-    this.log(printObjectAsKeyValueTable(profileResp.data as unknown as Record<string, unknown>))
+    this.log(printObjectAsKeyValueTable(formatThresholdsForDisplay(profileResp.data as unknown as Record<string, unknown>)))
 
     return profileResp
   }

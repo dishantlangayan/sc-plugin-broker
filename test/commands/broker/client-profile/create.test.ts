@@ -165,4 +165,22 @@ describe('broker:client-profile:create', () => {
       expect(result).to.deep.equal(mockResponse)
     })
   })
+
+  describe('Event Thresholds', () => {
+    beforeEach(() => {
+      stubCommandMethod(context.sandbox, BrokerClientProfileCreate, 'getBrokerAuthManager', context.mockBrokerAuthManager)
+      context.sandbox.stub(BrokerClientProfileCreate.prototype, 'log')
+    })
+
+    it('should map threshold flags to SEMP threshold objects', async () => {
+      await BrokerClientProfileCreate.run([
+        '--broker-name=test-broker',
+        '--name=testProfile',
+        '--msg-vpn-name=default',
+        '--event-subscription-count-threshold=5000:4000',
+      ])
+
+      expect(context.mockConnection.post!.getCall(0).args[1]).to.deep.include({eventSubscriptionCountThreshold: {clearValue: 4000, setValue: 5000}})
+    })
+  })
 })
