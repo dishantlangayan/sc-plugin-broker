@@ -1,6 +1,7 @@
 import {printObjectAsKeyValueTable} from '@dishantlangayan/sc-cli-core'
 import {Flags} from '@oclif/core'
 
+import {buildThresholdBody, formatThresholdsForDisplay, QUEUE_EVENT_THRESHOLDS, thresholdFlags} from '../../../lib/event-thresholds.js'
 import {ScBrokerCommand} from '../../../lib/sc-broker-command.js'
 import {MsgVpnQueueUpdateRequest, MsgVpnQueueUpdateResponse} from '../../../types/msgvpn-queue.js'
 
@@ -13,6 +14,7 @@ Any attribute missing from the request will be left unchanged.`
     '<%= config.bin %> <%= command.id %> --name=myQueue --egress-enabled',
     '<%= config.bin %> <%= command.id %> --name=myQueue --max-msg-spool-usage=1024 --max-ttl=3600',
     '<%= config.bin %> <%= command.id %> --name=myQueue --no-egress-enabled',
+    '<%= config.bin %> <%= command.id %> --name=myQueue --event-msg-spool-usage-threshold=90%:70%',
   ]
   static override flags = {
     ...ScBrokerCommand.baseFlags,
@@ -63,20 +65,21 @@ Any attribute missing from the request will be left unchanged.`
       allowNo: true,
       description: 'Enable or disable the respecting of the time-to-live (TTL) for messages.',
     }),
+    ...thresholdFlags(QUEUE_EVENT_THRESHOLDS),
   }
 
   public async run(): Promise<MsgVpnQueueUpdateResponse> {
     const {flags} = await this.parse(BrokerQueueUpdate)
 
     // Build queue update request body (only includes provided flags)
-    const updateBody: MsgVpnQueueUpdateRequest = this.buildQueueUpdateRequest(flags)
+    const updateBody: MsgVpnQueueUpdateRequest = {...this.buildQueueUpdateRequest(flags), ...buildThresholdBody(QUEUE_EVENT_THRESHOLDS, flags)}
 
     // Make SEMP Config API call to update the queue
     const endpoint = `/SEMP/v2/config/msgVpns/${this.msgVpnName}/queues/${flags.name}`
     const sempResp = await this.sempConn.patch<MsgVpnQueueUpdateResponse>(endpoint, updateBody)
 
     // Display results
-    this.log(printObjectAsKeyValueTable(sempResp.data as unknown as Record<string, unknown>))
+    this.log(printObjectAsKeyValueTable(formatThresholdsForDisplay(sempResp.data as unknown as Record<string, unknown>)))
 
     return sempResp
   }

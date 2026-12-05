@@ -2,10 +2,12 @@
  * SEMP Config API type definitions for MsgVpnQueue operations
  */
 
+import {QueueEventThresholds} from './event-threshold.js'
+
 /**
  * Request body for creating a queue via SEMP Config API
  */
-export interface MsgVpnQueueCreateRequest {
+export interface MsgVpnQueueCreateRequest extends QueueEventThresholds {
   accessType?: 'exclusive' | 'non-exclusive'
   deadMsgQueue?: string
   egressEnabled?: boolean
@@ -24,7 +26,7 @@ export interface MsgVpnQueueCreateRequest {
  * All fields are optional since PATCH only updates provided values
  * Note: queueName is NOT included - it's in the URL path for updates
  */
-export interface MsgVpnQueueUpdateRequest {
+export interface MsgVpnQueueUpdateRequest extends QueueEventThresholds {
   accessType?: 'exclusive' | 'non-exclusive'
   deadMsgQueue?: string
   egressEnabled?: boolean
@@ -95,7 +97,7 @@ export interface MsgVpnQueueMonitorResponse {
  * Queue object returned by SEMP Monitor API
  * Contains operational state and statistics
  */
-export interface MsgVpnQueueMonitor {
+export interface MsgVpnQueueMonitor extends QueueEventThresholds {
   [key: string]: unknown // Allow additional SEMP fields
   accessType?: 'exclusive' | 'non-exclusive'
   alreadyBoundBindFailureCount?: number

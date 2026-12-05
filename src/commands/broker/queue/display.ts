@@ -1,6 +1,7 @@
 import {printObjectAsKeyValueTable, renderTable} from '@dishantlangayan/sc-cli-core'
 import {Flags} from '@oclif/core'
 
+import {formatThresholdsForDisplay} from '../../../lib/event-thresholds.js'
 import {ScBrokerCommand} from '../../../lib/sc-broker-command.js'
 import {MsgVpnQueueMonitorResponse, MsgVpnQueueSubscriptionsResponse} from '../../../types/msgvpn-queue.js'
 
@@ -61,7 +62,7 @@ Retrieves and displays detailed information about a queue using the SEMP Monitor
     } else {
       // Display only queue details (default behavior)
       this.log('\n=== Queue Details ===\n')
-      this.log(printObjectAsKeyValueTable(queueResp.data as unknown as Record<string, unknown>))
+      this.log(printObjectAsKeyValueTable(formatThresholdsForDisplay(queueResp.data as unknown as Record<string, unknown>)))
     }
 
     return result

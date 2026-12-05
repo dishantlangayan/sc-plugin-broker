@@ -279,4 +279,26 @@ describe('broker:queue:create', () => {
       }
     })
   })
+
+  describe('Event Thresholds', () => {
+    beforeEach(() => {
+      stubCommandMethod(context.sandbox, BrokerQueueCreate, 'getBrokerAuthManager', context.mockBrokerAuthManager)
+      context.sandbox.stub(BrokerQueueCreate.prototype, 'log')
+    })
+
+    it('should map threshold flags to SEMP threshold objects', async () => {
+      await BrokerQueueCreate.run([
+        '--broker-name=test-broker',
+        '--name=testQueue',
+        '--msg-vpn-name=default',
+        '--event-bind-count-threshold=80%:60%',
+        '--event-msg-spool-usage-threshold=5000:4000',
+      ])
+
+      expect(context.mockConnection.post!.getCall(0).args[1]).to.deep.include({
+        eventBindCountThreshold: {clearPercent: 60, setPercent: 80},
+        eventMsgSpoolUsageThreshold: {clearValue: 4000, setValue: 5000},
+      })
+    })
+  })
 })

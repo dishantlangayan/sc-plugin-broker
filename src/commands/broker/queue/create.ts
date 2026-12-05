@@ -1,6 +1,7 @@
 import {printObjectAsKeyValueTable} from '@dishantlangayan/sc-cli-core'
 import {Flags} from '@oclif/core'
 
+import {buildThresholdBody, formatThresholdsForDisplay, QUEUE_EVENT_THRESHOLDS, thresholdFlags} from '../../../lib/event-thresholds.js'
 import {ScBrokerCommand} from '../../../lib/sc-broker-command.js'
 import {MsgVpnQueueCreateRequest, MsgVpnQueueCreateResponse} from '../../../types/msgvpn-queue.js'
 
@@ -10,6 +11,7 @@ export default class BrokerQueueCreate extends ScBrokerCommand<typeof BrokerQueu
 static override examples = [
     '<%= config.bin %> <%= command.id %> --name=myQueue',
     '<%= config.bin %> <%= command.id %> --name=myQueue --access-type=non-exclusive --max-msg-spool-usage=1024 --egress-enabled --ingress-enabled',
+    '<%= config.bin %> <%= command.id %> --name=myQueue --event-bind-count-threshold=80%:60% --event-msg-spool-usage-threshold=25%:18%',
   ]
 static override flags = {
     ...ScBrokerCommand.baseFlags,
@@ -61,20 +63,21 @@ static override flags = {
       allowNo: true,
       description: 'Enable or disable the respecting of the time-to-live (TTL) for messages.',
     }),
+    ...thresholdFlags(QUEUE_EVENT_THRESHOLDS),
   }
 
   public async run(): Promise<MsgVpnQueueCreateResponse> {
     const {flags} = await this.parse(BrokerQueueCreate)
 
     // Build queue creation request body
-    const queueBody: MsgVpnQueueCreateRequest = this.buildQueueRequest(flags)
+    const queueBody: MsgVpnQueueCreateRequest = {...this.buildQueueRequest(flags), ...buildThresholdBody(QUEUE_EVENT_THRESHOLDS, flags)}
 
     // Make SEMP Config API call to create the queue
     const endpoint = `/SEMP/v2/config/msgVpns/${this.msgVpnName}/queues`
     const sempResp = await this.sempConn.post<MsgVpnQueueCreateResponse>(endpoint, queueBody)
 
     // Display results
-    this.log(printObjectAsKeyValueTable(sempResp.data as unknown as Record<string, unknown>))
+    this.log(printObjectAsKeyValueTable(formatThresholdsForDisplay(sempResp.data as unknown as Record<string, unknown>)))
 
     return sempResp
   }

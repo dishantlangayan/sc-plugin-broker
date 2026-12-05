@@ -221,4 +221,22 @@ describe('broker:queue:update', () => {
       expect(result).to.deep.equal(mockResponse)
     })
   })
+
+  describe('Event Thresholds', () => {
+    beforeEach(() => {
+      stubCommandMethod(context.sandbox, BrokerQueueUpdate, 'getBrokerAuthManager', context.mockBrokerAuthManager)
+      context.sandbox.stub(BrokerQueueUpdate.prototype, 'log')
+    })
+
+    it('should map threshold flags to SEMP threshold objects', async () => {
+      await BrokerQueueUpdate.run([
+        '--broker-name=test-broker',
+        '--name=testQueue',
+        '--msg-vpn-name=default',
+        '--event-msg-spool-usage-threshold=90%:70%',
+      ])
+
+      expect(context.mockConnection.patch!.getCall(0).args[1]).to.deep.include({eventMsgSpoolUsageThreshold: {clearPercent: 70, setPercent: 90}})
+    })
+  })
 })
