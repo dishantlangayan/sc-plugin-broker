@@ -1,6 +1,7 @@
 import {printObjectAsKeyValueTable} from '@dishantlangayan/sc-cli-core'
 import {Flags} from '@oclif/core'
 
+import {formatThresholdsForDisplay} from '../../../lib/event-thresholds.js'
 import {ScBrokerCommand} from '../../../lib/sc-broker-command.js'
 import {MsgVpnQueueTemplateMonitorResponse} from '../../../types/msgvpn-queue-template.js'
 
@@ -30,7 +31,7 @@ Retrieves and displays detailed information about a queue template using the SEM
 
     // Display queue template details
     this.log('\n=== Queue Template Details ===\n')
-    this.log(printObjectAsKeyValueTable(queueTemplateResp.data as unknown as Record<string, unknown>))
+    this.log(printObjectAsKeyValueTable(formatThresholdsForDisplay(queueTemplateResp.data as unknown as Record<string, unknown>)))
 
     return {queueTemplate: queueTemplateResp}
   }

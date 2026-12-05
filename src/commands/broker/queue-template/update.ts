@@ -1,6 +1,7 @@
 import {printObjectAsKeyValueTable} from '@dishantlangayan/sc-cli-core'
 import {Flags} from '@oclif/core'
 
+import {buildThresholdBody, formatThresholdsForDisplay, QUEUE_EVENT_THRESHOLDS, thresholdFlags} from '../../../lib/event-thresholds.js'
 import {ScBrokerCommand} from '../../../lib/sc-broker-command.js'
 import {MsgVpnQueueTemplateUpdateRequest, MsgVpnQueueTemplateUpdateResponse} from '../../../types/msgvpn-queue-template.js'
 
@@ -13,6 +14,7 @@ Any attribute missing from the request will be left unchanged. The update of ins
     '<%= config.bin %> <%= command.id %> --name=myTemplate --permission=consume',
     '<%= config.bin %> <%= command.id %> --name=myTemplate --max-msg-spool-usage=1024 --max-ttl=3600',
     '<%= config.bin %> <%= command.id %> --name=myTemplate --queue-name-filter="order.*"',
+    '<%= config.bin %> <%= command.id %> --name=myTemplate --event-msg-spool-usage-threshold=90%:70%',
   ]
   static override flags = {
     ...ScBrokerCommand.baseFlags,
@@ -67,13 +69,14 @@ Any attribute missing from the request will be left unchanged. The update of ins
       char: 'f',
       description: 'A wildcarded pattern to match queue names for applying this template. Supports * and > wildcards.',
     }),
+    ...thresholdFlags(QUEUE_EVENT_THRESHOLDS),
   }
 
   public async run(): Promise<MsgVpnQueueTemplateUpdateResponse> {
     const {flags} = await this.parse(BrokerQueueTemplateUpdate)
 
     // Build queue template update request body (only includes provided flags)
-    const updateBody: MsgVpnQueueTemplateUpdateRequest = this.buildUpdateRequest(flags)
+    const updateBody: MsgVpnQueueTemplateUpdateRequest = {...this.buildUpdateRequest(flags), ...buildThresholdBody(QUEUE_EVENT_THRESHOLDS, flags)}
 
     // Make SEMP Config API call to update the queue template
     const queueTemplateName = flags.name
@@ -81,7 +84,7 @@ Any attribute missing from the request will be left unchanged. The update of ins
     const sempResp = await this.sempConn.patch<MsgVpnQueueTemplateUpdateResponse>(endpoint, updateBody)
 
     // Display results
-    this.log(printObjectAsKeyValueTable(sempResp.data as unknown as Record<string, unknown>))
+    this.log(printObjectAsKeyValueTable(formatThresholdsForDisplay(sempResp.data as unknown as Record<string, unknown>)))
 
     return sempResp
   }

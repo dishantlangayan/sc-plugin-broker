@@ -2,10 +2,12 @@
  * SEMP Config API type definitions for MsgVpnQueueTemplate operations
  */
 
+import {QueueEventThresholds} from './event-threshold.js'
+
 /**
  * Request body for creating a queue template via SEMP Config API
  */
-export interface MsgVpnQueueTemplateCreateRequest {
+export interface MsgVpnQueueTemplateCreateRequest extends QueueEventThresholds {
   accessType?: 'exclusive' | 'non-exclusive'
   deadMsgQueue?: string
   durabilityOverride?: 'durable' | 'non-durable' | 'none'
@@ -25,7 +27,7 @@ export interface MsgVpnQueueTemplateCreateRequest {
  * All fields are optional since PATCH only updates provided values
  * Note: queueTemplateName is NOT included - it's in the URL path for updates
  */
-export interface MsgVpnQueueTemplateUpdateRequest {
+export interface MsgVpnQueueTemplateUpdateRequest extends QueueEventThresholds {
   accessType?: 'exclusive' | 'non-exclusive'
   deadMsgQueue?: string
   durabilityOverride?: 'durable' | 'non-durable' | 'none'
@@ -97,16 +99,13 @@ export interface MsgVpnQueueTemplateMonitorResponse {
  * Queue template object returned by SEMP Monitor API
  * Contains configuration and state
  */
-export interface MsgVpnQueueTemplateMonitor {
+export interface MsgVpnQueueTemplateMonitor extends QueueEventThresholds {
   [key: string]: unknown // Allow additional SEMP fields
   accessType?: 'exclusive' | 'non-exclusive'
   consumerAckPropagationEnabled?: boolean
   deadMsgQueue?: string
   deliveryDelay?: number
   durabilityOverride?: 'durable' | 'non-durable' | 'none'
-  eventBindCountThreshold?: {clearPercent?: number; setPercent?: number}
-  eventMsgSpoolUsageThreshold?: {clearPercent?: number; setPercent?: number}
-  eventRejectLowPriorityMsgLimitThreshold?: {clearPercent?: number; setPercent?: number}
   maxBindCount?: number
   maxDeliveredUnackedMsgsPerFlow?: number
   maxMsgSize?: number

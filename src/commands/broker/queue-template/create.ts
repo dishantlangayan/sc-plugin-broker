@@ -1,6 +1,7 @@
 import {printObjectAsKeyValueTable} from '@dishantlangayan/sc-cli-core'
 import {Flags} from '@oclif/core'
 
+import {buildThresholdBody, formatThresholdsForDisplay, QUEUE_EVENT_THRESHOLDS, thresholdFlags} from '../../../lib/event-thresholds.js'
 import {ScBrokerCommand} from '../../../lib/sc-broker-command.js'
 import {MsgVpnQueueTemplateCreateRequest, MsgVpnQueueTemplateCreateResponse} from '../../../types/msgvpn-queue-template.js'
 
@@ -13,6 +14,7 @@ Any attribute missing from the request will be set to its default value. The cre
     '<%= config.bin %> <%= command.id %> --name=myTemplate',
     '<%= config.bin %> <%= command.id %> --name=myTemplate --access-type=non-exclusive --max-msg-spool-usage=1024 --permission=consume',
     '<%= config.bin %> <%= command.id %> --name=myTemplate --queue-name-filter="order.*"',
+    '<%= config.bin %> <%= command.id %> --name=myTemplate --event-bind-count-threshold=80%:60%',
   ]
   static override flags = {
     ...ScBrokerCommand.baseFlags,
@@ -67,20 +69,21 @@ Any attribute missing from the request will be set to its default value. The cre
       char: 'f',
       description: 'A wildcarded pattern to match queue names for applying this template. Supports * and > wildcards.',
     }),
+    ...thresholdFlags(QUEUE_EVENT_THRESHOLDS),
   }
 
   public async run(): Promise<MsgVpnQueueTemplateCreateResponse> {
     const {flags} = await this.parse(BrokerQueueTemplateCreate)
 
     // Build queue template creation request body
-    const queueTemplateBody: MsgVpnQueueTemplateCreateRequest = this.buildCreateRequest(flags)
+    const queueTemplateBody: MsgVpnQueueTemplateCreateRequest = {...this.buildCreateRequest(flags), ...buildThresholdBody(QUEUE_EVENT_THRESHOLDS, flags)}
 
     // Make SEMP Config API call to create the queue template
     const endpoint = `/SEMP/v2/config/msgVpns/${this.msgVpnName}/queueTemplates`
     const sempResp = await this.sempConn.post<MsgVpnQueueTemplateCreateResponse>(endpoint, queueTemplateBody)
 
     // Display results
-    this.log(printObjectAsKeyValueTable(sempResp.data as unknown as Record<string, unknown>))
+    this.log(printObjectAsKeyValueTable(formatThresholdsForDisplay(sempResp.data as unknown as Record<string, unknown>)))
 
     return sempResp
   }
