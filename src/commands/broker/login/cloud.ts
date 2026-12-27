@@ -4,6 +4,8 @@ import {
   BrokerAuthError,
   BrokerAuthErrorCode,
   type BrokerAuthManager,
+  describeError,
+  logger,
   OrgError,
   OrgErrorCode,
   type OrgManager,
@@ -82,6 +84,7 @@ Required Cloud API permissions: Read access to Event Broker Services`
 
       // Step 5: Extract SEMP credentials
       const {msgVpnName, password, sempEndpoint, sempPort, username} = this.extractSempDetails(serviceDetails)
+      logger.debug('Saving broker', {broker: brokerName, isUpdate, msgVpnName, sempEndpoint, sempPort, serviceId})
 
       // Step 6: Create broker auth configuration
       const accessToken = this.encodeBasicAuth(username, password)
@@ -343,6 +346,8 @@ Required Cloud API permissions: Read access to Event Broker Services`
    * Handles errors during login process
    */
   private handleLoginError(error: unknown, brokerName: string): never {
+    logger.debug('Login failed', describeError(error))
+
     if (error instanceof BrokerAuthError) {
       switch (error.code) {
         case BrokerAuthErrorCode.FILE_WRITE_ERROR: {

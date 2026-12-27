@@ -1,4 +1,4 @@
-import {camelCaseToTitleCase, createStreamTable} from '@dishantlangayan/sc-cli-core'
+import {camelCaseToTitleCase, createStreamTable, logger} from '@dishantlangayan/sc-cli-core'
 import {confirm} from '@inquirer/prompts'
 import {Flags} from '@oclif/core'
 
@@ -130,6 +130,7 @@ Supports filtering by name (with wildcards), custom attribute selection, and pag
       // Check if more pages exist
       const hasMore = Boolean(response.meta.paging?.cursorQuery)
       cursor = response.meta.paging?.cursorQuery
+      logger.debug('Fetched page', {hasMore, items: response.data.length})
 
       // Handle pagination
       if (hasMore && !flags.all) {

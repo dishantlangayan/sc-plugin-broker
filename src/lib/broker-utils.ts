@@ -1,4 +1,4 @@
-import {BrokerAuth, BrokerAuthError, BrokerAuthErrorCode, BrokerAuthManager, ScCommand, ScConnection} from '@dishantlangayan/sc-cli-core'
+import {BrokerAuth, BrokerAuthError, BrokerAuthErrorCode, BrokerAuthManager, describeError, logger, ScCommand, ScConnection} from '@dishantlangayan/sc-cli-core'
 import {Command} from '@oclif/core'
 
 /**
@@ -57,6 +57,7 @@ export async function resolveBrokerConnection(
   } catch (error) {
     // Handle BrokerAuthManager-specific errors
     if (error instanceof BrokerAuthError) {
+      logger.debug('Could not resolve the broker', describeError(error))
       switch (error.code) {
         case BrokerAuthErrorCode.BROKER_NOT_FOUND: {
           command.error(
@@ -150,6 +151,7 @@ async function resolveDefaultBrokerIfNeeded(
     )
   }
 
+  logger.debug('Using the default broker', {broker: defaultBroker.name})
   return defaultBroker.name
 }
 
@@ -178,6 +180,7 @@ export async function resolveMsgVpnName(
 ): Promise<string> {
   // If flag is explicitly provided, use it (works for both cloud and non-cloud)
   if (msgVpnNameFlag) {
+    logger.debug('Using the Message VPN from the --msg-vpn-name flag', {msgVpnName: msgVpnNameFlag})
     return msgVpnNameFlag
   }
 
@@ -202,6 +205,7 @@ export async function resolveMsgVpnName(
   // Fall back to the Message VPN name stored with the broker (set for Solace Cloud
   // brokers automatically, or for basic brokers via `broker:login:basic --msg-vpn-name`)
   if (broker.msgVpnName) {
+    logger.debug('Using the Message VPN stored with the broker', {msgVpnName: broker.msgVpnName})
     return broker.msgVpnName
   }
 

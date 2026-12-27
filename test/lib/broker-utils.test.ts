@@ -1,6 +1,6 @@
 import type {SinonStub} from 'sinon'
 
-import {AuthType, BrokerAuth, BrokerAuthError, BrokerAuthErrorCode, ScCommand} from '@dishantlangayan/sc-cli-core'
+import {AuthType, BrokerAuth, BrokerAuthError, BrokerAuthErrorCode, logger, ScCommand} from '@dishantlangayan/sc-cli-core'
 import {Command} from '@oclif/core'
 
 import {resolveBrokerConnection, resolveMsgVpnName} from '../../src/lib/broker-utils.js'
@@ -12,6 +12,14 @@ import {
   setupTestContext,
   type TestContext,
 } from '../helpers/index.js'
+
+async function expectRejection(promise: Promise<unknown>): Promise<void> {
+  const rejected = await promise.then(
+    () => false,
+    () => true,
+  )
+  expect(rejected).to.be.true
+}
 
 describe('broker-utils', () => {
   let context: TestContext
@@ -61,6 +69,28 @@ describe('broker-utils', () => {
       const connection = await resolveBrokerConnection(mockCommand, 'test-broker')
 
       expect(connection).to.equal(context.mockConnection)
+    })
+
+    it('should log the default broker and the underlying error at debug level', async () => {
+      const stderrStub = context.sandbox.stub(console, 'error')
+      context.mockBrokerAuthManager.getDefaultBroker.resolves(createMockDefaultBroker())
+      context.mockBrokerAuthManager.createConnection.rejects(
+        new BrokerAuthError('Failed to load', BrokerAuthErrorCode.FILE_READ_ERROR, new Error('bad decrypt')),
+      )
+
+      await expectRejection(resolveBrokerConnection(mockCommand, ''))
+      expect(stderrStub.called).to.be.false
+
+      logger.setLevel('debug')
+      try {
+        await expectRejection(resolveBrokerConnection(mockCommand, ''))
+      } finally {
+        logger.setLevel('info')
+      }
+
+      const output = stderrStub.args.flat().join('\n')
+      expect(output).to.include('Using the default broker')
+      expect(output).to.include('bad decrypt')
     })
 
     it('should call command.error when broker not found', async () => {

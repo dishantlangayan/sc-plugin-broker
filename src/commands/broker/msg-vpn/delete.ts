@@ -1,3 +1,4 @@
+import {describeError, logger} from '@dishantlangayan/sc-cli-core'
 import {confirm} from '@inquirer/prompts'
 import {Flags} from '@oclif/core'
 
@@ -56,8 +57,9 @@ By default, a confirmation prompt is shown before deletion. Use --no-prompt to s
         if (!shouldProceed) {
           this.exit(0)
         }
-      } catch {
+      } catch (error) {
         // User cancelled the confirmation (Ctrl+C)
+        logger.debug('Prompt did not complete', describeError(error))
         this.log('Message VPN deletion cancelled.')
         this.exit(0)
       }

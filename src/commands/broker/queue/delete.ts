@@ -1,3 +1,4 @@
+import {describeError, logger} from '@dishantlangayan/sc-cli-core'
 import {confirm} from '@inquirer/prompts'
 import {Flags} from '@oclif/core'
 
@@ -43,8 +44,9 @@ static override flags = {
         if (!shouldProceed) {
           this.exit(0)
         }
-      } catch {
+      } catch (error) {
         // User cancelled the confirmation (Ctrl+C)
+        logger.debug('Prompt did not complete', describeError(error))
         this.log('Queue deletion cancelled.')
         this.exit(0)
       }

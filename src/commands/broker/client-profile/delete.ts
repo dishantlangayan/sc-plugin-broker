@@ -1,3 +1,4 @@
+import {describeError, logger} from '@dishantlangayan/sc-cli-core'
 import {confirm} from '@inquirer/prompts'
 import {Flags} from '@oclif/core'
 
@@ -41,7 +42,8 @@ Deletes the specified Client Profile from the Message VPN. This action cannot be
         if (!shouldProceed) {
           this.exit(0)
         }
-      } catch {
+      } catch (error) {
+        logger.debug('Prompt did not complete', describeError(error))
         this.log('Client profile deletion cancelled.')
         this.exit(0)
       }

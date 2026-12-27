@@ -4,6 +4,8 @@ import {
   BrokerAuthError,
   BrokerAuthErrorCode,
   BrokerAuthManager,
+  describeError,
+  logger,
   ScCommand,
 } from '@dishantlangayan/sc-cli-core'
 import {Flags} from '@oclif/core'
@@ -68,6 +70,11 @@ If a broker with the same name already exists, you'll be prompted to overwrite.`
 
       // Handle existing broker
       const isUpdate = await this.handleExistingBroker(brokerAuthManager, brokerName, flags['no-prompt'])
+      logger.debug('Saving broker', {
+        broker: brokerName,
+        credentialSource: flags['no-prompt'] ? 'environment variables' : 'prompt',
+        isUpdate,
+      })
 
       // Obtain credentials
       const {password, username} = await this.obtainCredentials(flags['no-prompt'])
@@ -174,6 +181,8 @@ If a broker with the same name already exists, you'll be prompted to overwrite.`
    * Handles errors during login process
    */
   private handleLoginError(error: unknown): never {
+    logger.debug('Login failed', describeError(error))
+
     if (error instanceof BrokerAuthError) {
       switch (error.code) {
         case BrokerAuthErrorCode.FILE_WRITE_ERROR: {

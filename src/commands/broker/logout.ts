@@ -1,4 +1,4 @@
-import {BrokerAuth, BrokerAuthManager, ScCommand} from '@dishantlangayan/sc-cli-core'
+import {BrokerAuth, BrokerAuthManager, describeError, logger, ScCommand} from '@dishantlangayan/sc-cli-core'
 import {checkbox, confirm} from '@inquirer/prompts'
 import {Flags} from '@oclif/core'
 
@@ -75,8 +75,9 @@ Interactive mode allows selection with arrow keys and spacebar.`
           message: 'Select brokers to logout from:',
           required: true,
         })
-      } catch {
+      } catch (error) {
         // User cancelled the selection (Ctrl+C)
+        logger.debug('Prompt did not complete', describeError(error))
         this.log('Logout cancelled.')
         return {count: 0, loggedOut: []}
       }
@@ -97,8 +98,9 @@ Interactive mode allows selection with arrow keys and spacebar.`
           this.log('Logout cancelled.')
           return {count: 0, loggedOut: []}
         }
-      } catch {
+      } catch (error) {
         // User cancelled the confirmation (Ctrl+C)
+        logger.debug('Prompt did not complete', describeError(error))
         this.log('Logout cancelled.')
         return {count: 0, loggedOut: []}
       }

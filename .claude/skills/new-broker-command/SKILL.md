@@ -20,6 +20,14 @@ Many SEMP objects have `event*Threshold` sub-objects (`{setPercent, clearPercent
 - Spread `...buildThresholdBody(REGISTRY, flags)` into the request body
 - Wrap data passed to `printObjectAsKeyValueTable` with `formatThresholdsForDisplay(...)` so nested thresholds don't print as `[object Object]`
 
+## Logging
+
+`sc-cli-core` and `ScBrokerCommand` already log flags, broker and Message VPN resolution, every SEMP request and response, and errors. Add `logger.debug(...)` (from `@dishantlangayan/sc-cli-core`) only for:
+- List commands: `logger.debug('Fetched page', {hasMore, items: response.data.length})` after each page
+- Errors that are caught and replaced or ignored, including around `confirm()`: `logger.debug('Prompt did not complete', describeError(error))`
+
+Put values in the data argument, which is redacted by key name, never in the message. Never log credentials or a raw error object.
+
 ## Additional resources
 
 - For create, update, and delete commands use the Config SEMP API, see [semp-v2-swagger-config.json](semp-v2-swagger-config.json)
